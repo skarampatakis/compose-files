@@ -4,8 +4,8 @@ services:
       - ./files/nginx/addons/graph-automation.conf:/etc/nginx/includes/graph-automation.conf:ro
 
   n8n:
-    #Based on n8nio/n8n:2.38.7
-    image: maven.ontotext.com/graphwise-workflows:1.0.0-RC1
+    #Based on n8nio/n8n:2.45.7
+    image: maven.ontotext.com/graphwise-workflows:1.1.0
     depends_on:
       - postgres
     restart: unless-stopped
@@ -51,8 +51,8 @@ services:
       - "${SERVER_NAME}:host-gateway"
 
   n8n-runner:
-    #Based on n8nio/runners:2.38.7
-    image: maven.ontotext.com/graphwise-runners:1.0.0-RC1
+    #Based on n8nio/runners:2.45.7
+    image: maven.ontotext.com/graphwise-runners:1.1.0
     restart: unless-stopped
     deploy:
       replicas: ${N8N_RUNNERS_REPLICAS:-2}
@@ -134,7 +134,7 @@ services:
 
   morphkgc-worker:
     profiles: [rml]
-    image: maven.ontotext.com/graph-automation/morphkgc-kafka-worker:0.2.0
+    image: maven.ontotext.com/graph-automation/morphkgc-kafka-worker:1.1.0
     depends_on:
       morphkgc-kafka-init:
         condition: service_completed_successfully
