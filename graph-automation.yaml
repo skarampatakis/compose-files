@@ -42,6 +42,7 @@ services:
       N8N_RUNNERS_TASK_REQUEST_TIMEOUT:
       N8N_RML_HOST_DATA_DIR: /home/node/.n8n-files/rml-data
       N8N_RML_WORKER_DATA_DIR: /data/rml-data
+      N8N_RESTRICT_FILE_ACCESS_TO: /home/node/.n8n-files
     ports:
       - "5678:${N8N_PORT}"
     volumes:
